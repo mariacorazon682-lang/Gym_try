@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gym | Membership & Payment</title>
+
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap");
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Roboto", sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background:
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.9));
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #0d0d0d;
+      color: #fff;
+    }
+
+    .wrapper {
+      background: rgba(28, 28, 28, 0.7);
+      border: 1px solid #2a2a2a;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+      width: 380px;
+      padding: 2rem 2rem 1.5rem;
+      text-align: center;
+      color: #fff;
+      backdrop-filter: blur(10px); 
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .wrapper h1 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #fff;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    .input-group {
+      text-align: left;
+      margin-bottom: 1rem;
+      position: relative;
+    }
+
+    .input-group label {
+      display: block;
+      font-weight: 500;
+      color: #d1d1d1;
+      font-size: 0.9rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .input-group input,
+    .input-group select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 6px;
+      border: 1px solid #3a3a3a;
+      font-size: 0.95rem;
+      outline: none;
+      background: rgba(17, 17, 17, 0.8);
+      color: #fff;
+      transition: all 0.2s ease;
+    }
+
+    .input-group input:focus,
+    .input-group select:focus {
+      border-color: #00b2ff;
+      box-shadow: 0 0 6px rgba(0, 178, 255, 0.4);
+    }
+
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(1); 
+      cursor: pointer;
+    }
+
+    .toggle-password {
+      position: absolute;
+      right: 12px;
+      top: 37px;
+      cursor: pointer;
+      color: #888;
+      transition: color 0.2s;
+    }
+
+    .toggle-password:hover {
+      color: #00b2ff;
+    }
+
+    .btn {
+      background: #00b2ff;
+      color: #fff;
+      border: none;
+      width: 100%;
+      padding: 12px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 0.5rem;
+      transition: all 0.3s ease;
+      font-size: 1rem;
+    }
+
+    .btn:hover {
+      background: #009be0;
+    }
+
+    .divider {
+      margin: 1.2rem 0 0.5rem;
+      color: #aaa;
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+
+    .switch {
+      font-size: 0.9rem;
+      color: #bbb;
+      margin-top: 0.8rem;
+    }
+
+    .switch button {
+      border: none;
+      background: none;
+      color: #00b2ff;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    .switch button:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <!-- SIGNUP FORM -->
+  <div class="wrapper" id="signup">
+    <h1>Create a New Account</h1>
+     <form>
+  <div class="input-group">
+    <label for="birthday">Birthday</label>
+    <input type="date" id="birthday" name="birthday" required />
+  </div>
+
+  <div class="input-group">
+    <label for="username">Username</label>
+    <input type="text" id="username" name="username" placeholder="Enter a unique username" required />
+  </div>
+
+  <div class="input-group">
+    <label for="password">Password</label>
+    <input type="password" id="password" name="password" placeholder="At least 8 characters" required />
+  </div>
+
+  <div class="input-group">
+    <label for="gender">Gender (optional)</label>
+    <select id="gender" name="gender">
+      <option value="" disabled selected>Select Gender</option>
+      <option value="male">Male</option>
+      <option value="female">Female</option>
+      <option value="other">Other</option>
+    </select>
+  </div>
+
+  <button type="submit" class="btn">Sign Up</button>
+</form>
+
+    <p class="divider">Already have an account?</p>
+    <div class="switch">
+      <button id="toLogin">Sign In</button>
+    </div>
+  </div>
+
+  <!-- LOGIN FORM -->
+  <div class="wrapper" id="login" style="display: none;">
+    <h1>Sign In to Your Account</h1>
+    <form>
+      <div class="input-group">
+        <label for="usernameLogin">Username</label>
+        <input type="text" id="usernameLogin" name="username" placeholder="Enter your username" required />
+      </div>
+
+      <div class="input-group">
+        <label for="passwordLogin">Password</label>
+        <input type="password" id="passwordLogin" name="password" placeholder="Enter your password" required />
+        <i class="fa-solid fa-eye toggle-password" data-target="passwordLogin"></i>
+      </div>
+
+      <button type="submit" class="btn">Sign In</button>
+    </form>
+
+    <p class="divider">Don’t have an account?</p>
+    <div class="switch">
+      <button id="toSignup">Create Account</button>
+    </div>
+  </div>
+
+  <script>
+    const toLogin = document.getElementById("toLogin");
+    const toSignup = document.getElementById("toSignup");
+    const signup = document.getElementById("signup");
+    const login = document.getElementById("login");
+
+    toLogin.addEventListener("click", () => {
+      signup.style.display = "none";
+      login.style.display = "block";
+    });
+
+    toSignup.addEventListener("click", () => {
+      login.style.display = "none";
+      signup.style.display = "block";
+    });
+
+    document.querySelectorAll(".toggle-password").forEach(icon => {
+      icon.addEventListener("click", () => {
+        const target = document.getElementById(icon.dataset.target);
+        const isPassword = target.type === "password";
+        target.type = isPassword ? "text" : "password";
+        icon.classList.toggle("fa-eye");
+        icon.classList.toggle("fa-eye-slash");
+      });
+    });
+
+    // Handle signup form submission
+    document.querySelector('#signup form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('Account created successfully!');
+    });
+
+    // Handle login form submission
+    document.querySelector('#login form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('Logged in successfully!');
+    });
+  </script>
+</body>
+</html>
